@@ -2,11 +2,9 @@
 
 ## TL;DR
 
-Choose clear, intention-revealing names that are:
-- **Pronounceable and searchable** – avoid single letters and abbreviations
-- **Descriptive without noise** – no redundant words or type encodings
-- **Consistent** – use one word per concept across your codebase
-- **Contextual** – provide clues about purpose, domain, and scope
+- Use intention-revealing names that explain purpose and usage.
+- Prefer pronounceable, searchable names over single letters.
+- Avoid redundant words or type encodings; be consistent across the codebase.
 
 ---
 
@@ -14,22 +12,15 @@ Choose clear, intention-revealing names that are:
 
 ### Use Intention-Revealing Names
 
-Names should answer three big questions:
-- Why does it exist?
-- What does it do?
-- How is it used?
+Names should answer: why it exists, what it does, and how it's used.
 
-- If a name requires a comment to explain its purpose, the name is not revealing its intent.
-- **Example:** Instead of `int d; // elapsed time in days`, use `int elapsedTimeInDays;`
+- If a name needs a comment, rename it. Example: prefer `elapsedTimeInDays` to `d`.
 
 ### Avoid Disinformation
 
-- Do not use words that have a specific entrenched meaning if they do not apply
-  - e.g., do not use `accountList` unless the container is actually a List
-  - Use `accountGroup` or `bunchOfAccounts` instead
-- Avoid using names that look too similar to each other
-  - e.g., `XYZControllerForEfficientHandlingOfStrings` vs. `XYZControllerForEfficientStorageOfStrings`
-- Avoid using lower-case `l` or uppercase `O` as variable names, as they look like the constants `1` and `0`
+-- Avoid words that mislead (e.g., don't call a non-list `accountList`).
+-- Avoid visually similar names (they confuse readers).
+-- Avoid `l` and `O` as variable names; they resemble `1` and `0`.
 
 ### Make Meaningful Distinctions
 
@@ -44,30 +35,18 @@ Names should answer three big questions:
 
 ### Use Pronounceable Names
 
-- Programming is a social activity; names must be easy to say out loud during discussions
-- **Example:** Avoid `genymdhms` (generation year, month, day...); instead use `generationTimestamp`
+- Choose names you can say and search for (e.g., `generationTimestamp`, not `genymdhms`).
 
 ### Use Searchable Names
 
-- Longer names are better than shorter ones if they are used often or have a large scope
-- Single-letter names are hard to search for
-  - e.g., searching for `e` or `7` yields too many results
-- **Rule of Thumb:** The length of a name should correspond to the size of its scope
-  - Single-letter names are only acceptable as local variables inside short methods (like loop counters)
+- Prefer descriptive names for wide-scope symbols; single-letter names are OK only for tiny local scopes.
 
 
 ## Technical Constraints & Conventions
 
 ### Avoid Encodings
 
-- **Hungarian Notation:** Do not encode types in names
-  - e.g., `phoneString`
-  - Modern IDEs handle type checking, so this is just noise
-- **Member Prefixes:** Do not use prefixes like `m_` for member variables
-  - Classes should be small enough that you don't need them
-- **Interfaces:** If you must distinguish an interface from its implementation, encode the implementation
-  - e.g., `ShapeFactoryImp`
-  - Avoid `IShapeFactory`
+- Don't encode types or use prefixes (e.g., `phoneString`, `m_foo`). If needed, encode implementations (e.g., `ShapeFactoryImp`) rather than the interface.
 
 ### Avoid Mental Mapping
 
@@ -80,18 +59,12 @@ Names should answer three big questions:
 
 ### Class Names
 
-- Classes and objects should be nouns or noun phrases
-  - e.g., `Customer`, `WikiPage`, `Account`
-- Avoid generic names like `Manager`, `Processor`, `Data`, or `Info`
-- A class name should not be a verb
+- Use nouns (e.g., `Customer`, `Account`). Avoid vague names like `Manager` or `Data`.
 
 ### Method Names
 
-- Methods should be verbs or verb phrases
-  - e.g., `postPayment`, `deletePage`, `save`
-- Accessors, mutators, and predicates should be prefixed with `get`, `set`, and `is` (following the JavaBean standard)
-- When constructors are overloaded, use static factory methods with names that describe the arguments
-  - e.g., `Complex.FromRealNumber(23.0)` is better than `new Complex(23.0)`
+- Use verbs (e.g., `postPayment`, `deletePage`).
+- Follow conventions for accessors (`get`/`set`) and use named factory methods instead of ambiguous constructors.
 
 ### Don't Be Cute
 
@@ -104,9 +77,7 @@ Names should answer three big questions:
 
 ### Pick One Word per Concept
 
-- Choose one word for one abstract concept and stick with it across the entire project
-- **Example:** Do not use `fetch`, `retrieve`, and `get` interchangeably for the same action in different classes
-- Consistent naming helps users learn the API quickly
+- Use a single term for a concept across the project (don't mix `fetch`/`get`/`retrieve`).
 
 ### Don't Pun
 
