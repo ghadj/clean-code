@@ -26,6 +26,19 @@ Personal notes on "Clean Code: A Handbook of Agile Software Craftsmanship" by Ro
 
 ---
 
+## Impressions
+
+The book undeniably covers clean code principles that are well established, and the early chapters
+deliver them well; names, functions, comments, and formatting are concrete, and the advice is easy
+to apply the next day.
+
+The later chapters are weaker. Some of them, i.e., systems, concurrency, emergence, are each a whole
+book on their own, and a single chapter can only skim them. What is left is mostly theory, which is
+an odd fit for a book that is otherwise practical and technical. Without enough depth or worked
+examples, those topics are hard to appreciate and offer little you can act on.
+
+---
+
 ## Disclaimer
 
 These are personal study notes and interpretations of Clean Code by Robert C. Martin. They are intended as a supplement to the book, not a replacement. I recommend purchasing the book for the complete context and professional depth.
