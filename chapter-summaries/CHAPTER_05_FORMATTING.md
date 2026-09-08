@@ -3,34 +3,38 @@
 ## TL;DR
 
 - Make code read like well-punctuated prose.
-- Group related concepts; separate unrelated ones with whitespace.
+- Group related concepts. Separate unrelated ones with whitespace.
 - Use consistent spacing so structure is clear.
-- Let formatting communicate intent and aid readability.
+- Let formatting communicate intent.
 
 ---
 
-## Vertical Formatting (Layout)
+## Core Idea
 
-- Group related lines; separate concerns with blank lines.
-- Keep related functions, fields, and helpers together.
+- Formatting is communication, not decoration.
+- The team agrees on one style and applies it everywhere, so readers spend attention on logic rather than layout.
+
+## Vertical Formatting
+
+- Use blank lines to separate concerns. Group related lines together.
+- Keep related functions, fields, and helpers close.
 - Place high-level abstractions before low-level details.
-- Use blank lines to mark separations of concern.
 
-## Horizontal Formatting (Spacing & Alignment)
+## Horizontal Formatting
 
-- Use consistent spacing around operators and after commas.
-- Keep simple expressions on one line; break long ones consistently.
-- Avoid deep nesting; extract functions when needed.
+- Space consistently around operators and after commas.
+- Keep simple expressions on one line. Break long ones the same way every time.
+- Avoid deep nesting. Extract a function instead.
 
 ## File and Project Organization
 
 - Prefer one conceptual unit per file.
-- Place imports, constants, and public interfaces near the top; private helpers below.
-- Use consistent file names and ordering so readers can find things quickly.
+- Put imports, constants, and public interfaces near the top. Private helpers below.
+- Use consistent file names and ordering so readers can find things.
 
-## Readability Rules of Thumb
+## Rules of Thumb
 
-- Keep lines reasonably short; avoid horizontal scrolling when possible.
-- The 80-column (Hollerith) limit is arbitrary; 100–120 columns are acceptable when clearer.
+- Keep lines short enough to avoid horizontal scrolling.
+- The 80-column limit is arbitrary. 100–120 is fine when it reads better.
 - Favor small functions and early returns to reduce indentation.
 - Order code top-to-bottom: high-level flow first, details later.

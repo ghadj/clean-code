@@ -2,37 +2,39 @@
 
 ## TL;DR
 
-- Distinguish objects (encapsulate behavior with data) from data structures (expose data without behavior).
-- Prefer encapsulation and tell-don't-ask; use data structures for simple, passive bags of values.
-- Choose the right abstraction for the task: sometimes objects, sometimes data structures.
+- Objects hide data behind behavior. Data structures expose data and have no behavior.
+- Prefer encapsulation and tell-don't-ask.
+- Pick the right one for the job. Mixing them gives you the worst of both.
 
 ---
 
 ## Core Idea
 
-- Objects combine data and the operations on that data; data structures expose their fields and let external code operate on them.
-- Mixing the two weakens encapsulation and leads to fragile, hard-to-maintain code.
+- Objects combine data with the operations on it.
+- Data structures expose their fields and let external code do the work.
+- Mixing the two weakens encapsulation and produces fragile code.
 
 ## Objects
 
-- Encapsulate state and behavior together; provide methods that operate on the object's own data.
-- Promote information hiding and local reasoning; callers ask an object to do something rather than asking for data.
-- Follow "tell, don't ask" — prefer commands over queries that expose internals.
+- Encapsulate state and behavior together.
+- Follow "tell, don't ask". Callers ask an object to do something, not to hand over its data.
+- Avoid exposing fields. Provide intent-revealing methods instead of getters.
 
 ## Data Structures
 
-- Simple containers (records/structs/DTOs) that expose data fields for other code to process.
-- Useful for serialization, data transfer, and simple transformations, but they place processing logic elsewhere.
+- Simple containers — records, structs, DTOs — that expose fields for other code to process.
+- Useful for serialization, transfer, and simple transformations.
+- They push the processing logic elsewhere, so keep it in well-named functions.
 
 ## Choosing Between Them
 
-- Use objects when you need invariants, behavior, or encapsulation.
-- Use data structures when you need simple, language-agnostic representations or efficient bulk operations.
-- Keep the boundary between the two explicit and minimize accidental mixing.
+- Use objects when you need invariants, behavior, or encapsulation. Keep them small and focused.
+- Use data structures for simple representations and efficient bulk operations.
+- Keep the boundary between the two explicit.
 
-## Practical Guidance
+## The Law of Demeter
 
-- Prefer small, focused classes with clear responsibilities.
-- Avoid exposing internal fields; provide intent-revealing methods instead of getters when possible.
-- When using data structures, keep transformation logic in well-named functions or modules.
-- Avoid "train-wrecks" (long chained calls like `a.b().c().d()`); they break encapsulation—provide higher-level methods or local adapters instead.
+- Talk only to your immediate collaborators, not to objects reached through another object.
+- Avoid train wrecks like `a.b().c().d()`. They break encapsulation.
+- Provide a higher-level method or a local adapter instead.
+- Chains on pure data structures matter less. There's no encapsulation to violate.

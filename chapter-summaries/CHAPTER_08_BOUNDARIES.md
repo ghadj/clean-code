@@ -1,48 +1,36 @@
 # Chapter 8 - Boundaries
 
-# TL;DR
+## TL;DR
 
-- Isolate external code (third-party/vendor APIs) in wrapper classes to prevent coupling your entire codebase to their specific structure.
+- Isolate third-party code behind your own interface, so its structure doesn't spread through your codebase.
+- Treat external code as a liability. It can change or disappear.
+- Test the boundary. Those tests protect you when the external code changes.
 
-- Treat external code as a liability: it can change unexpectedly or be replaced.
+---
 
-- Write tests for the wrapper/boundary code to ensure correct usage and protect your system when the external code changes.
+## The Boundary Problem
 
-## The Boundary Principle
+- Using an external API creates a boundary. Your code now depends on something you don't control.
+- The interface, the features, or the whole library may change and break you.
+- So don't depend on the third-party API directly.
 
-### Using Third-Party Code
+## Wrap the External API
 
-When you use external code (like an API, library, or framework), you create a boundary. Your code depends on the external code, which is outside your control.
+- Define an interface your application owns, and a wrapper class that implements it by calling the third party.
+- The wrapper translates the API into your terms and your objects.
+- Example: your code uses a `MapService` interface; `GoogleMapsAdapter` implements it.
+- Switching providers means writing `BingMapsAdapter`. Your application code doesn't move.
 
-- Risk: The external code's interface, features, or existence may change, which could break your system.
+## Learning Tests
 
-- Mitigation: Write code that does not depend directly on the third-party API. Instead, create an interface that your application uses, and a wrapper class that implements that interface by calling the third-party API.
+- Learning a new API takes experimentation. Do it in tests.
+- Write tests that exercise the API and confirm your understanding of its behavior.
+- They're exploratory code that documents how the API actually works.
+- Keep them once you're done. They become a safety net that catches breaking updates.
 
-## Creating a Wrapper Layer
+## Keep the Boundary Clean
 
-The wrapper class translates the external API into the terms and objects your application understands.
-
-    Example: If using a map API, create a MapService interface your code uses. The GoogleMapsAdapter wrapper implements MapService and translates your calls to the specific Google Maps API calls.
-
-    Benefit: If you need to switch to a different map provider (e.g., Bing Maps), you only need to write a new wrapper (BingMapsAdapter) that implements MapService. Your main application code remains untouched.
-
-## Exploring and Learning Boundaries
-
-### Learning the Third-Party API
-
-Integrating a new third-party API often requires experimentation and learning its structure. This can be done effectively using learning tests.
-
-- Learning Tests: Write tests that exercise the API and verify your understanding of its behavior.
-
-- They are more than just unit tests; they are exploratory code that documents how the API works.
-
-- Purpose: Once you understand the API, these tests should be moved into your wrapper/boundary implementation. They become a safety net, ensuring your wrapper is still working correctly even if the external API is updated.
-
-## Clean Boundaries
-### Using the Wrapper Effectively
-
-Your code should know as little as possible about the third-party code.
-
-- Pass and Return Internal Objects: The wrapper should handle the conversion. When calling the external API, you pass in your application's domain objects. The wrapper converts them to the API's required objects. It then converts the API's returned objects back into your internal objects before returning them to your application.
-
-- Avoid Passing Boundary Objects: Do not pass the objects returned directly from the third-party API deeper into your code. This would expose the dependency and defeat the purpose of the wrapper.
+- Your code should know as little as possible about the third party.
+- Pass your domain objects in. The wrapper converts them to what the API wants.
+- Convert the API's return values back into your objects before handing them on.
+- Never pass a boundary object deeper into your code. That leaks the dependency and defeats the wrapper.

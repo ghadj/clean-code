@@ -4,110 +4,37 @@
 
 - Use intention-revealing names that explain purpose and usage.
 - Prefer pronounceable, searchable names over single letters.
-- Avoid redundant words or type encodings; be consistent across the codebase.
+- Avoid redundant words and type encodings. Stay consistent.
 
 ---
 
-## General Naming Principles
+## Reveal Intent
 
-### Use Intention-Revealing Names
+- A name should say why it exists, what it does, and how it's used.
+- If a name needs a comment, rename it. Prefer `elapsedTimeInDays` to `d`.
+- Don't make readers translate. Avoid clever names only you understand.
 
-Names should answer: why it exists, what it does, and how it's used.
+## Avoid Disinformation and Noise
 
-- If a name needs a comment, rename it. Example: prefer `elapsedTimeInDays` to `d`.
+- Don't call a non-list `accountList`. Avoid `l` and `O`; they look like `1` and `0`.
+- Skip noise words. `ProductInfo` adds nothing to `Product`.
+- Skip number series (`a1`, `a2`) and type suffixes (`nameString`).
 
-### Avoid Disinformation
+## Make Names Readable
 
--- Avoid words that mislead (e.g., don't call a non-list `accountList`).
--- Avoid visually similar names (they confuse readers).
--- Avoid `l` and `O` as variable names; they resemble `1` and `0`.
+- Use names you can say: `generationTimestamp`, not `genymdhms`.
+- Use names you can grep. Single letters belong only in tiny scopes.
+- Don't encode type or scope (`phoneString`, `m_foo`). Encode implementations instead (`ShapeFactoryImp`).
 
-### Make Meaningful Distinctions
+## Name Classes and Methods
 
-- Avoid "noise words" that add no value
-  - If you have a class named `Product`, creating another called `ProductInfo` or `ProductData` provides no distinct meaning
-- Number-series naming (e.g., `a1`, `a2`, `a3`) is non-informative
-  - Names should provide clues about the author's intention
-- Redundant words like `Variable`, `Object`, or `String` in a name (e.g., `nameString`) are unnecessary
+- Classes are nouns: `Customer`, `Account`. Avoid `Manager` and `Data`.
+- Methods are verbs: `postPayment`, `deletePage`. Follow `get`/`set` conventions, and prefer named factory methods to ambiguous constructors.
+- Don't be cute. `whack()` is not `kill()`.
 
+## Stay Consistent and Use the Right Vocabulary
 
-## Readability & Communication
-
-### Use Pronounceable Names
-
-- Choose names you can say and search for (e.g., `generationTimestamp`, not `genymdhms`).
-
-### Use Searchable Names
-
-- Prefer descriptive names for wide-scope symbols; single-letter names are OK only for tiny local scopes.
-
-
-## Technical Constraints & Conventions
-
-### Avoid Encodings
-
-- Don't encode types or use prefixes (e.g., `phoneString`, `m_foo`). If needed, encode implementations (e.g., `ShapeFactoryImp`) rather than the interface.
-
-### Avoid Mental Mapping
-
-- Readers should not have to mentally translate your name into the "real" name they know
-- **Example:** Do not use single-letter variable names like `r`, `j`, or `k` unless strictly for loop iteration
-- Do not use clever or "smart" names that only you understand
-
-
-## Naming Specific Code Elements
-
-### Class Names
-
-- Use nouns (e.g., `Customer`, `Account`). Avoid vague names like `Manager` or `Data`.
-
-### Method Names
-
-- Use verbs (e.g., `postPayment`, `deletePage`).
-- Follow conventions for accessors (`get`/`set`) and use named factory methods instead of ambiguous constructors.
-
-### Don't Be Cute
-
-- Avoid slang, cultural jokes, or colloquialisms
-- **Example:** Don't use `whack()` to mean `kill()`, or `eatMyShorts()` to mean `abort()`
-- Say what you mean
-
-
-## Conceptual Consistency
-
-### Pick One Word per Concept
-
-- Use a single term for a concept across the project (don't mix `fetch`/`get`/`retrieve`).
-
-### Don't Pun
-
-- Avoid using the same word for two different purposes
-- **Example:** If `add` creates a new value by adding two existing values, do not use `add` for a method that puts a single parameter into a collection
-  - Use `insert` or `append` instead
-
-
-## Contextual Naming
-
-### Use Solution Domain Names
-
-- It is acceptable to use computer science terms, algorithm names, pattern names, and math terms
-  - e.g., `AccountVisitor`, `JobQueue`
-- Programmers reading your code will understand these technical concepts
-
-### Use Problem Domain Names
-
-- If there is no "programmer" term for what you are doing, use the name from the problem domain (the business side)
-- This allows you to ask a domain expert what the name means if the code is unclear
-
-### Add Meaningful Context
-
-- Enclose names in well-named classes, functions, or namespaces to provide context
-- **Example:** `firstName`, `lastName`, `street`, `state` are clear when together
-  - If `state` is used alone, it might be ambiguous
-  - Wrapping them in an `Address` class makes the context clear
-
-### Don't Add Gratuitous Context
-
-- Do not prefix every class in your application with the project acronym
-  - e.g., avoid `GSDAccountAddress` in the "Gas Station Deluxe" project
-- Shorter names are generally better as long as they are clear
+- One word per concept. Don't mix `fetch`, `get`, and `retrieve`.
+- Don't pun. If `add` combines two values, use `insert` for adding to a collection.
+- Solution domain names are fine (`AccountVisitor`, `JobQueue`). Otherwise use problem domain names, so you can ask an expert.
+- Add context by grouping. `state` is vague alone, clear inside `Address`. But don't prefix every class with the project acronym.

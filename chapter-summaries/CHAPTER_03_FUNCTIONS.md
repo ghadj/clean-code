@@ -4,104 +4,37 @@
 
 - Write small, focused functions that do one thing.
 - Use descriptive names and minimal arguments.
-- Avoid side effects; separate error handling from main logic.
-- Keep one level of abstraction per function to aid readability.
+- Avoid side effects. Separate error handling from main logic.
+- Keep one level of abstraction per function.
 
 ---
 
-## General Function Principles
+## Keep Them Small
 
-### Small Functions
+- Very small functions are easier to read, test, and change.
+- Minimize nesting so the function reads top-to-bottom.
+- Favor early returns over deep indentation.
 
-- Prefer very small functions — they are easier to read, test, and change.
+## Do One Thing
 
-### Do One Thing
+- Each function gets a single responsibility. Split the ones that don't.
+- Keep every statement at one level of abstraction. Don't mix details with high-level logic.
+- Group related functions. Place high-level ones before their helpers.
 
-- Each function should have a single responsibility; split functions that do multiple tasks.
+## Name Them Well
 
-### One Level of Abstraction per Function
-
-- Keep each function at one abstraction level — don't mix details with high-level logic.
-
-
-## Readability & Communication
-
-### Descriptive Names
-
-- Use verb phrases that reveal intent (e.g., `calculateTotal`). Avoid vague names like `process`.
-
-### Function Length and Structure
-
-- Keep functions short with minimal nesting so they read top-to-bottom.
-
-
-## Arguments and Parameters
-
-### Minimal Arguments
-
-- Aim for 0–2 arguments; 3 is acceptable; 4+ is a warning.
-
-### Avoid Flag Arguments
-
-- Don't use boolean flags to change behavior; split into separate functions.
-
-### Argument Order
-
-- Place arguments in a natural, logical order
-- Related arguments should be grouped together
-
-
-## Side Effects
-
-### Avoid Side Effects
-
-- Avoid mutating external state; prefer pure functions and explicit returns.
-
-### Output Arguments
-
-- Return values instead of modifying output parameters.
-
-
-## Error Handling
-
-### Error Handling
-
-- Separate error handling from core logic; prefer exceptions over error codes.
-
-### Extract Error Handling
-
-- Move error handling to its own functions to keep main logic clean
-
-
-## Function Structure and Formatting
-
-### Command-Query Separation
-
-- A function should either perform an action or return data, not both.
-
-### Prefer Exceptions to Returning Error Codes
-
-- Use exceptions for error handling, not return codes
-- Extract **try/catch** blocks into their own functions
-
-
-## Conceptual Consistency
-
-### Consistent Function Names
-
+- Use verb phrases that reveal intent, like `calculateTotal`. Avoid vague names like `process`.
+- The name and signature should convey purpose without cleverness.
 - Use the same verb for the same operation across the codebase.
 
-### Function Overloading
+## Arguments
 
-- Avoid overloading; prefer separate, clearly named functions.
+- Aim for 0–2 arguments. Three is acceptable. Four or more is a warning.
+- Don't use boolean flags to switch behavior. Split into separate functions.
+- Order arguments naturally and group related ones. Avoid overloading.
 
+## Side Effects and Errors
 
-## Contextual Function Design
-
-### Functions Should Reveal Intent
-
-- Ensure the name and signature convey purpose; avoid cleverness that obscures meaning.
-
-### Organize Functions for Readability
-
-- Group related functions and place high-level functions before low-level helpers.
+- Don't mutate external state. Return values instead of modifying output parameters.
+- Command-query separation: a function either does something or answers something, never both.
+- Prefer exceptions to error codes, which force the caller to check inline. Extract **try/catch** into its own function; error handling is one thing.

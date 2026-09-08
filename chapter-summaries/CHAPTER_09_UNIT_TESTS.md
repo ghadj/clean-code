@@ -1,56 +1,40 @@
-# Chapter 9: Unit Tests Notes
+# Chapter 9 - Unit Tests
 
-# TL;DR
+## TL;DR
 
-- **TDD is not just about writing tests first**—it’s about **designing code through tests**.  
-- **Clean tests** are the foundation of maintainable, reliable software.  
-- **F.I.R.S.T.** ensures tests are **efficient, isolated, and trustworthy**.  
-- **Duplication** is the enemy of clean tests—use patterns like TEMPLATE METHOD to eliminate it.  
+- TDD isn't about writing tests first. It's about designing code through tests.
+- Test code is as important as production code. Both must be clean.
+- Duplication is the enemy of clean tests.
+- **F.I.R.S.T.** keeps tests fast, isolated, and trustworthy.
+
+---
+
+## Core Idea
+
+- Dirty tests are worse than no tests. They rot, become a burden, and eventually get thrown away.
+- When they go, so does your ability to change production code safely.
+- So hold test code to the same standard as production code.
 
 ## The Three Laws of TDD
-- **First Law**: Write a failing unit test **before** writing any production code.  
-  → *You may not write production code until you have written a failing unit test.*
 
-- **Second Law**: Write only the **minimum** necessary to make the test fail.  
-  → *Not compiling is failing.*  
-  → Avoid over-engineering tests; keep them simple and focused.
+- **First Law:** don't write production code until you have a failing unit test.
+- **Second Law:** don't write more of a unit test than is sufficient to fail. Not compiling is failing.
+- **Third Law:** don't write more production code than is sufficient to pass the failing test.
+- The cycle runs about thirty seconds. Tests and production code grow together.
 
-- **Third Law**: Write only the **minimum** production code needed to pass the current test.  
-  → *Avoid writing more code than required to satisfy the test.*
+## What Makes a Clean Test
 
-- **Moral**: Test code is **as important as production code**. Both must be clean, maintainable, and well-designed.
+- Readability is the whole game. Prioritize it above everything else.
+- Use build-operate-check (given/when/then) so each test reads in three obvious parts.
+- Build a domain-specific testing language, so tests express intent instead of mechanics.
+- One concept per test. Not strictly one assert, but one idea.
+- Remove duplication with the TEMPLATE METHOD pattern: `given`/`when` in a base class, `then` in the derivatives.
+- Or use a separate test class, with `@Before` for setup and the `when` logic in each `@Test`.
 
----
+## F.I.R.S.T.
 
-## What Makes a Clean Test?
-- **Readability** is the **core** of clean tests. Prioritize it above all else.  
-  → *Readability, readability, and readability.*
-
-- **Eliminate Duplication**:  
-  - Use the **TEMPLATE METHOD pattern** to:  
-    - Place `given/when` logic in a **base class**.  
-    - Use **derivatives** for `then` assertions.  
-  - Alternatively, create a **separate test class**:  
-    - Use `@Before` for `given/when` setup.  
-    - Place `when` logic in each `@Test` method.  
-
----
-
-## F.I.R.S.T. Principles for Clean Tests
-### F: Fast  
-- Tests should run **quickly**.  
-- Slow tests discourage frequent execution, leading to delayed issue detection and code rot.  
-
-### I: Independent  
-- Tests must **not depend on each other**.  
-- Run each test **independently** and in **any order**.  
-- Avoid cascading failures from dependent tests.  
-
-### R: Repeatable  
-- Tests must work in **any environment** (dev, QA, production, or offline).  
-- Avoid excuses for test failures due to environmental differences.  
-
-### S: Self-Validating  
-- Tests should have a **boolean output** (pass/fail).  
-- Avoid manual log file checks or file comparisons.  
-- Failures must be **objective**, not subjective.  
+- **Fast** — slow tests get run less often, so problems surface late and the code rots.
+- **Independent** — no test depends on another. Any order, any subset, no cascading failures.
+- **Repeatable** — they pass in any environment: dev, QA, production, offline.
+- **Self-Validating** — pass or fail, nothing else. No reading logs, no comparing files by hand.
+- **Timely** — write each test just before the code that passes it. Test afterwards and you'll find code that can't be tested.
