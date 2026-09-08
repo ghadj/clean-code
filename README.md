@@ -25,3 +25,7 @@ Personal notes on "Clean Code: A Handbook of Agile Software Craftsmanship" by Ro
 | 17 | [Smells and Heuristics](./chapter-summaries/CHAPTER_17_SMELLS_AND_HEURISTICS.md) | Full 66-item catalog, grouped by category. |
 
 ---
+
+## Disclaimer
+
+These are personal study notes and interpretations of Clean Code by Robert C. Martin. They are intended as a supplement to the book, not a replacement. I recommend purchasing the book for the complete context and professional depth.
