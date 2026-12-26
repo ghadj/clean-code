@@ -1,6 +1,16 @@
 # Clean Code Notes
 
-Personal notes on "Clean Code: A Handbook of Agile Software Craftsmanship" by Robert C. Martin.
+Chapter-by-chapter study notes on Robert C. Martin's *Clean Code*, with a short critical review.
+
+**Practice** · 2025–2026 · Markdown · All rights reserved
+
+Read online: [ghadj.github.io/clean-code](https://ghadj.github.io/clean-code/)
+
+## Overview
+
+Notes on *Clean Code: A Handbook of Agile Software Craftsmanship* by Robert C. Martin, one page per chapter. Each page opens with a TL;DR and then summarises the chapter's advice in short, paraphrased bullets. Chapter 17 condenses the book's closing catalogue of 66 smells and heuristics into a review checklist.
+
+These are personal study notes and interpretations. They supplement the book; they do not replace it. Read the book for the full context and examples.
 
 ## Chapters
 
@@ -24,21 +34,33 @@ Personal notes on "Clean Code: A Handbook of Agile Software Craftsmanship" by Ro
 | 16 | [Refactoring SerialDate](./chapter-summaries/CHAPTER_16_REFACTORING_SERIALDATE.md) | Making `SerialDate` testable, then refactoring it. |
 | 17 | [Smells and Heuristics](./chapter-summaries/CHAPTER_17_SMELLS_AND_HEURISTICS.md) | Full 66-item catalog, grouped by category. |
 
----
-
 ## Impressions
 
 The book undeniably covers clean code principles that are well established, and the early chapters
 deliver them well; names, functions, comments, and formatting are concrete, and the advice is easy
 to apply the next day.
 
-The later chapters are weaker. Some of them, i.e., systems, concurrency, emergence, are each a whole
+The later chapters are weaker. Some of them, (systems, concurrency and emergence) are each a whole
 book on their own, and a single chapter can only skim them. What is left is mostly theory, which is
 an odd fit for a book that is otherwise practical and technical. Without enough depth or worked
 examples, those topics are hard to appreciate and offer little you can act on.
 
----
+## Repository structure
 
-## Disclaimer
+```
+README.md            index, impressions and notice (also the site's home page)
+chapter-summaries/   one page per chapter, 02 to 17
+_config.yml          GitHub Pages settings
+```
 
-These are personal study notes and interpretations of Clean Code by Robert C. Martin. They are intended as a supplement to the book, not a replacement. I recommend purchasing the book for the complete context and professional depth.
+## Context
+
+Written in 2025–2026 as personal study notes.
+
+## References
+
+1. R. C. Martin. *Clean Code: A Handbook of Agile Software Craftsmanship*.
+
+## License
+
+No license: all rights reserved. *Clean Code* is © Robert C. Martin; these notes paraphrase it and contain no code or passages from the book.
